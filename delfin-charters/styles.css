@@ -317,7 +317,8 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .trips__panel { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .trips__intro { margin-top: 18px; max-width: 34em; }
 .tabs { position: relative; display: flex; gap: 4px; padding: 6px; background: var(--surface); border-radius: 999px; width: fit-content; max-width: 100%; }
-.tab { position: relative; z-index: 1; border: 0; background: transparent; padding: 12px 18px; min-height: 46px; border-radius: 999px; font-size: 1rem; font-weight: 600; white-space: nowrap; color: var(--navy); transition: color var(--t-ui) ease; }
+.tab { position: relative; z-index: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 20px; min-height: 58px; line-height: 1.15; border-radius: 999px; font-size: 1rem; font-weight: 600; white-space: nowrap; color: var(--navy); transition: color var(--t-ui) ease; }
+.tab__price { font-size: var(--step-small); font-weight: 500; font-variant-numeric: tabular-nums; }
 .tab[aria-selected="true"] { color: var(--white); background: var(--navy); transition: color var(--t-ui) ease, background-color 0s 400ms; }
 .tabs__ink { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: 100px; border-radius: 999px; background: var(--navy); transition: transform 420ms var(--ease-out), width 420ms var(--ease-out); }
 .no-js .tabs__ink, html:not(.js) .tabs__ink { display: none; }
@@ -429,7 +430,7 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--navy); }
 .route__foot { display: grid; gap: 14px; padding-top: 4px; }
 .route__distance { font-weight: 700; font-size: 1rem; }
 .route__actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.route__note { position: absolute; z-index: 2; right: calc(var(--frame) + 4px); bottom: calc(var(--frame) + 4px); max-width: 30em; padding: 8px 14px; border-radius: 999px; background: var(--abyss); color: var(--on-navy); font-size: var(--step-small); }
+.route__note { font-size: var(--step-small); color: var(--on-navy); max-width: 32em; }
 
 /* ---------- private charters ---------- */
 .private { position: relative; z-index: 2; background: var(--bg); padding: var(--section) var(--pad); }
@@ -539,6 +540,10 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--navy); }
 .captain__text { max-width: 58em; padding-right: 6%; }
 .captain__para { margin-top: 28px; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.38; letter-spacing: -0.01em; text-wrap: pretty; }
 .captain__row--lists { grid-template-columns: 34% repeat(2, minmax(0, 300px)); column-gap: 64px; }
+.captain__shot { grid-column: 2; }
+.captain__photo { position: relative; margin: 0; border-radius: var(--r); overflow: hidden; background: var(--surface); }
+.captain__photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40%; }
+.captain__photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 14px; background: var(--white); color: var(--navy); border-radius: 999px; font-size: var(--step-small); font-weight: 700; max-width: calc(100% - 28px); }
 .captain__word { font-weight: 800; font-stretch: 112%; font-size: 1rem; }
 .captain__list { display: grid; gap: 12px; align-content: start; }
 .captain__list li { position: relative; padding-left: 26px; }
@@ -546,7 +551,7 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--navy); }
 
 /* ---------- the dive ---------- */
 .dive { position: relative; z-index: 2; background: var(--flats); color: var(--navy); }
-.js .dive.is-3d { height: 460vh; }
+.js .dive.is-3d { height: 520vh; }
 .dive__sticky { position: relative; padding: var(--section) var(--pad); }
 .js .dive.is-3d .dive__sticky { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; perspective: 760px; perspective-origin: 50% 46%; }
 .dive__intro { max-width: 1340px; margin: 0 auto 48px; }
@@ -682,6 +687,7 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--navy); }
   .rating { grid-template-columns: auto minmax(0, 1fr); }
   .rating .btn { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
   .captain__row, .captain__row--lists { grid-template-columns: 1fr; row-gap: 32px; }
+  .captain__shot { grid-column: 1; }
   .captain__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; gap: 18px 24px; padding: 0; order: 2; }
   .captain__text { padding: 0; }
   .faq__q, .faq__a { grid-column: 1 / -1; }
@@ -702,7 +708,9 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--navy); }
   .ticker { height: 44px; }
   .ticker span { font-size: 1.1875rem; }
   .trips { border-radius: 28px 28px 0 0; }
-  .tabs { width: auto; flex-wrap: wrap; border-radius: 0; padding: 0; background: transparent; gap: 8px; }
+  .tabs { display: grid; width: auto; border-radius: 0; padding: 0; background: transparent; gap: 8px; }
+  .tab { flex-direction: row; justify-content: space-between; width: 100%; min-height: 54px; padding: 0 22px; }
+  .tab__price { font-size: 1rem; font-weight: 700; }
   .tab { background: var(--surface); }
   .tabs__ink { display: none; }
   .tab[aria-selected="true"] { background: var(--navy); }
@@ -712,7 +720,6 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--navy); }
   .route__frame { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 0; }
   .route__canvas { grid-column: 1; grid-row: 1; position: relative; top: auto; height: 62svh; min-height: 380px; border-radius: 0; }
   .route__panel { grid-column: 1; grid-row: 2; padding: 32px var(--pad) 40px; }
-  .route__note { left: 10px; right: 10px; bottom: 10px; max-width: none; border-radius: 14px; }
   .quote__text p { font-size: 8.6vw; letter-spacing: -0.04em; }
   .quote__line { flex-wrap: nowrap; }
   .quote__by { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 4px 10px; font-size: var(--step-small); }
@@ -723,7 +730,7 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--navy); }
   .rating__score { grid-row: auto; }
   .contact__email { font-size: 11.4vw; white-space: normal; line-height: 1.02; margin-bottom: 5vh; }
   .contact__corners { flex-direction: column; align-items: flex-start; }
-  .js .dive.is-3d { height: 420vh; }
+  .js .dive.is-3d { height: 480vh; }
   .js .dive.is-3d .dive__shot { width: calc(var(--w) * 2.2vw); }
   .dive__world { grid-template-columns: 1fr; }
   .footer__word { font-size: 16.4vw; }

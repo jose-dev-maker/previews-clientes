@@ -25,32 +25,43 @@ const BOOK = {
 };
 const ROUTES = {
   rose: {
-    book: BOOK.pigs, bookLabel: 'Book this trip', distance: 'About 20 nautical miles there and back, 3 hours',
+    book: BOOK.pigs, bookLabel: 'Book this trip', distance: 'About 22 nautical miles there and back, 3 hours',
     stops: [
       { place: 'frogs', name: 'Nassau Harbour', desc: 'Pickup at Señor Frog’s or Margaritaville', pickup: true },
-      { place: 'greencay', name: 'Green Cay', desc: 'Snorkel with sea turtles over the reef', time: '1 hr 15 min' },
-      { place: 'rose', name: 'Rose Island', desc: 'Feed and swim with the pigs, then the beach bar', time: '1 hr 15 min' },
+      { place: 'sandy', name: 'Gilligan’s Island', desc: 'Snorkel the reef', time: '30 min' },
+      { place: 'greencay', name: 'Green Cay', desc: 'Swim with the sea turtles', time: '30 min' },
+      { place: 'rose', name: 'Rose Island beach bar', desc: 'Swim with the pigs and have lunch', time: '1 hr' },
+      { place: 'frogs', name: 'Back to Nassau', desc: 'In good time for your ship', end: true },
+    ],
+  },
+  turtles: {
+    book: BOOK.turtles, bookLabel: 'Book this trip', distance: 'About 22 nautical miles there and back, 3 hours',
+    stops: [
+      { place: 'frogs', name: 'Nassau Harbour', desc: 'Pickup at Señor Frog’s or Margaritaville', pickup: true },
+      { place: 'sandy', name: 'Gilligan’s Island', desc: 'Snorkel the reef', time: '30 min' },
+      { place: 'greencay', name: 'Green Cay', desc: 'Swim with the sea turtles', time: '30 min' },
+      { place: 'rose', name: 'Rose Island beach bar', desc: 'Kayaks, paddle boards and water trampolines', time: '1 hr' },
       { place: 'frogs', name: 'Back to Nassau', desc: 'In good time for your ship', end: true },
     ],
   },
   beachbar: {
-    book: BOOK.beach, bookLabel: 'Book this trip', distance: 'About 19 nautical miles there and back, 4 hours',
+    book: BOOK.beach, bookLabel: 'Book this trip', distance: 'About 22 nautical miles there and back, 4 hours',
     stops: [
       { place: 'frogs', name: 'Nassau Harbour', desc: 'Everyone aboard, music on', pickup: true },
       { place: 'rose', name: 'Rose Island beach bar', desc: 'Tiki huts, sand and music' },
-      { place: 'floating', name: 'Hideaway floating bar', desc: 'A bar deck out on the water', approx: true },
+      { place: 'floating', name: 'Hideaway floating bar', desc: 'A bar deck out on the water' },
       { place: 'frogs', name: 'Back to Nassau', desc: 'Four hours after you left', end: true },
     ],
   },
   private: {
-    book: BOOK.forty, bookLabel: 'Book the 40-ft', distance: 'About 21 nautical miles, 4 or 8 hours, your order',
+    book: BOOK.forty, bookLabel: 'Book the 40-ft', distance: 'About 22 nautical miles, 4 or 8 hours, your order',
     stops: [
       { place: 'frogs', name: 'Nassau Harbour', desc: 'The boat is yours for the day', pickup: true },
       { place: 'athol', name: 'Athol Island', desc: 'Calm water and a quiet beach' },
-      { place: 'sandy', name: 'Sandy Cay', desc: 'A private beach stop' },
-      { place: 'greencay', name: 'Green Cay', desc: 'Snorkel the reef with the turtles' },
-      { place: 'rose', name: 'Rose Island', desc: 'Pigs and Footprints beach bar, admission extra' },
-      { place: 'floating', name: 'Floating bar', desc: 'One more round on the water', approx: true },
+      { place: 'sandy', name: 'Gilligan’s Island', desc: 'Snorkel the reef' },
+      { place: 'greencay', name: 'Green Cay', desc: 'Swim with the sea turtles' },
+      { place: 'rose', name: 'Rose Island', desc: 'Swim with the pigs, included. Footprints beach bar admission is extra' },
+      { place: 'floating', name: 'Hideaway floating bar', desc: 'One more round on the water' },
       { place: 'frogs', name: 'Back to Nassau', desc: 'When you’re ready', end: true },
     ],
   },
@@ -61,7 +72,8 @@ const ROUTES = {
       { place: 'allen', name: 'Allen Cay', desc: 'Feed grapes to the Exuma iguanas', time: '1 hr' },
       { place: 'compass', name: 'Compass Cay', desc: 'Swim with nurse sharks', time: '1 hr' },
       { place: 'pigbeach', name: 'Pig Beach, Big Major Cay', desc: 'The famous swimming pigs', time: '1 hr' },
-      { place: 'staniel', name: 'Staniel Cay', desc: 'Lunch at a beach bar', time: '2 hr' },
+      { place: 'staniel', name: 'Staniel Cay Marina', desc: 'Lunch here or at the beach bar and restaurant in Black Point', time: '2 hr' },
+      { place: 'pipecay', name: 'Pipe Cay sandbar', desc: 'Walk the sandbar in the middle of the sea', approx: true },
       { place: 'warderick', name: 'Exuma Land and Sea Park', desc: 'Cruise back through the cays', time: '2 hr' },
       { place: 'frogs', name: 'Nassau', desc: 'Sunset on the way home, if you’re lucky', end: true },
     ],
@@ -437,7 +449,7 @@ function frame() {
     const inView = y + vh > geo.dive.top && y < geo.dive.top + geo.dive.h;
     if (inView) {
       const last = shots.length - 1;
-      const T = lerp(-1500, last * SPACING + 2300, d);
+      const T = lerp(-1500, last * SPACING + 1800, d);
       diveWorld.style.transform = `translate3d(0, 0, ${T}px)`;
       const show = smooth(0.07, 0.13, d);
       shots.forEach((s, i) => {
@@ -450,7 +462,7 @@ function frame() {
       dive.style.backgroundColor = `rgb(${FLATS.map((v, i) => Math.round(lerp(v, ABYSS[i], c))).join(',')})`;
       dive.style.color = c > 0.4 ? '#fff' : '';
       if (diveIntro) { const f = smooth(0.004, 0.045, d); diveIntro.style.opacity = String(1 - f); diveIntro.style.visibility = f >= 1 ? 'hidden' : ''; diveIntro.style.transform = `scale(${1 + f * 0.25})`; }
-      if (diveEnd) { const e = smooth(0.95, 0.995, d); diveEnd.style.opacity = String(e); diveEnd.style.visibility = e <= 0 ? 'hidden' : ''; diveEnd.classList.toggle('is-on', e > 0.5); }
+      if (diveEnd) { const e = smooth(0.95, 0.995, d); diveEnd.style.opacity = String(e); diveEnd.style.visibility = e <= 0 ? 'hidden' : 'visible'; diveEnd.classList.toggle('is-on', e > 0.5); }
     }
   }
 
@@ -526,7 +538,7 @@ function loadChart() {
   chartRequested = true;
   const load = (src) => new Promise((ok, fail) => { const t = document.createElement('script'); t.src = src; t.async = true; t.onload = ok; t.onerror = fail; document.head.append(t); });
   Promise.all([load('js/chart-data.js'), load('js/chart3d.js')])
-    .then(() => window.DelfinChart.createChart({ container: chartBox, labels: $('[data-chart-labels]'), data: window.DELFIN_CHART_DATA, routes: ROUTES, reduceMotion: reduce, onStop, onDone }))
+    .then(() => window.DelfinChart.createChart({ container: chartBox, labels: $('[data-chart-labels]'), data: window.DELFIN_CHART_DATA, routes: ROUTES, reduceMotion: reduce, onStop, onDone, safeTop: () => { const bar = $('.nav__bar'); return bar ? bar.getBoundingClientRect().bottom : 0; } }))
     .then((c) => {
       if (!c) return;
       chart = c;
