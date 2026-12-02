@@ -472,6 +472,7 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--navy); }
 .charter__facts s { margin-left: 4px; }
 .charter[open] .charter__facts s { color: var(--on-navy-soft); }
 .charter .btn { justify-self: start; }
+.charter__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-self: start; }
 .charter:not([open]) .charter__body { visibility: hidden; }
 @supports (interpolate-size: allow-keywords) {
   .charter { interpolate-size: allow-keywords; }

@@ -73,7 +73,7 @@ const ROUTES = {
       { place: 'compass', name: 'Compass Cay', desc: 'Swim with nurse sharks', time: '1 hr' },
       { place: 'pigbeach', name: 'Pig Beach, Big Major Cay', desc: 'The famous swimming pigs', time: '1 hr' },
       { place: 'staniel', name: 'Staniel Cay Marina', desc: 'Lunch here or at the beach bar and restaurant in Black Point', time: '2 hr' },
-      { place: 'pipecay', name: 'Pipe Cay sandbar', desc: 'Walk the sandbar in the middle of the sea', approx: true },
+      { place: 'pipecay', name: 'Pipe Cay sandbar', desc: 'Walk the sandbar in the middle of the sea' },
       { place: 'warderick', name: 'Exuma Land and Sea Park', desc: 'Cruise back through the cays', time: '2 hr' },
       { place: 'frogs', name: 'Nassau', desc: 'Sunset on the way home, if you’re lucky', end: true },
     ],
