@@ -267,7 +267,7 @@
           </h2>
           <p class="private__intro">The boat and the crew are yours for the day: choose the islands, the stops and how long you stay at each one.</p>
           <div class="charters" data-charters>
-            <details class="charter" name="charter" open data-card="0">
+            <details class="charter" id="charter-40" name="charter" open data-card="0">
               <summary><span class="charter__name">40-ft boat to Rose Island</span><span class="charter__price">$2,000</span><svg class="charter__plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
               <div class="charter__body">
                 <p>Four hours on the 40-foot boat around Rose Island, Athol Island, Green Cay and Gilligan’s Island. Snorkel the coral, swim with the turtles and the pigs, take over a private beach or stop at the floating bar.</p>
@@ -283,7 +283,7 @@
                 </div>
               </div>
             </details>
-            <details class="charter" name="charter" data-card="1">
+            <details class="charter" id="charter-exuma" name="charter" data-card="1">
               <summary><span class="charter__name">Exuma: pigs, sharks and iguanas</span><span class="charter__price">$5,500</span><svg class="charter__plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
               <div class="charter__body">
                 <p>A full day on the center console speedboat to the Exuma Cays, 40 miles from Nassau: feed the iguanas at Allen Cay, swim with nurse sharks at Compass Cay, meet the famous pigs at Big Major Cay, have lunch at Staniel Cay Marina or at the beach bar and restaurant in Black Point, then walk the Pipe Cay sandbar.</p>
@@ -298,7 +298,7 @@
                 </div>
               </div>
             </details>
-            <details class="charter" name="charter" data-card="2">
+            <details class="charter" id="charter-eleuthera" name="charter" data-card="2">
               <summary><span class="charter__name">Eleuthera and the pink sand</span><span class="charter__price">$5,500</span><svg class="charter__plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
               <div class="charter__body">
                 <p>An hour across to Eleuthera: swimming pigs, sea turtles at Spanish Wells, a golf cart ride to the Pink Sands beach on Harbour Island with lunch in town, then the wooden swings and stingrays of the Royal Island sandbar.</p>
@@ -313,7 +313,7 @@
                 </div>
               </div>
             </details>
-            <details class="charter" name="charter" data-card="3">
+            <details class="charter" id="charter-32" name="charter" data-card="3">
               <summary><span class="charter__name">32-ft Grady-White: snorkel, sip and fish</span><span class="charter__price">$1,500</span><svg class="charter__plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
               <div class="charter__body">
                 <p>Let the reels scream. Bottom fishing, coral reefs, turtles, the swimming pigs and a private beach around Rose Island, on our Grady-White.</p>
@@ -330,8 +330,8 @@
         </div>
         <div class="deck" data-deck>
           <figure class="deck__card" data-deck-card="0"><img src="img/boat-40.jpg" width="1600" height="1067" alt="The 40-foot DELFINCHARTERS boat on clear turquoise water" loading="lazy" decoding="async"><figcaption>The 40-ft, ready at Rose Island</figcaption></figure>
-          <figure class="deck__card" data-deck-card="1"><img src="img/exuma-iguana.jpg" width="1400" height="933" alt="An Exuma rock iguana on white sand" loading="lazy" decoding="async"><figcaption>Iguanas at Allen Cay, Exuma</figcaption></figure>
-          <figure class="deck__card" data-deck-card="2"><img src="img/royal-swings.jpg" width="1400" height="933" alt="Wooden swings at the edge of a turquoise sandbar" loading="lazy" decoding="async"><figcaption>The swings at Royal Island</figcaption></figure>
+          <figure class="deck__card" data-deck-card="1"><img src="img/exuma-sharks.jpg" width="1400" height="933" alt="Guests swimming among nurse sharks beside a dock in clear turquoise water" loading="lazy" decoding="async"><figcaption>Swimming with nurse sharks, Exuma</figcaption></figure>
+          <figure class="deck__card" data-deck-card="2"><img src="img/eleuthera-swing.jpg" width="1400" height="933" alt="A guest in a red swimsuit on a wooden swing over the shallow water of a sandbar" loading="lazy" decoding="async"><figcaption>The sandbar swings, Eleuthera</figcaption></figure>
           <figure class="deck__card" data-deck-card="3"><img src="img/fishing.jpg" width="1400" height="933" alt="Fishing rods set at the stern of the boat over deep blue water" loading="lazy" decoding="async"><figcaption>Rods out on the Grady-White</figcaption></figure>
         </div>
       </div>
@@ -434,9 +434,20 @@
           <figure class="dive__shot" style="--x:-25;--y:-8;--z:8;--w:33;--ry:16"><img src="img/beach-bar.jpg" width="1400" height="933" alt="Guests dancing inside a beach bar" loading="lazy" decoding="async"><figcaption>Music on at the beach bar</figcaption></figure>
           <figure class="dive__shot" style="--x:25;--y:12;--z:9;--w:33;--ry:-16"><img src="img/guests-run.jpg" width="1400" height="935" alt="A group of friends running and splashing into shallow water" loading="lazy" decoding="async"><figcaption>Straight off the boat</figcaption></figure>
           <figure class="dive__shot" style="--x:-25;--y:-14;--z:10;--w:33;--ry:16"><img src="img/exuma-iguana.jpg" width="1400" height="933" alt="An Exuma rock iguana walking across the sand" loading="lazy" decoding="async"><figcaption>Allen Cay iguanas, Exuma</figcaption></figure>
-          <figure class="dive__shot" style="--x:25;--y:10;--z:11;--w:33;--ry:-16"><img src="img/eleuthera-aerial.jpg" width="1400" height="933" alt="Aerial view of a small boat over turquoise shallows and white sand" loading="lazy" decoding="async"><figcaption>Bahamas shallows from above</figcaption></figure>
-          <figure class="dive__shot" style="--x:-25;--y:-12;--z:12;--w:33;--ry:16"><img src="img/royal-swings.jpg" width="1400" height="933" alt="Wooden swings at the edge of a turquoise sandbar" loading="lazy" decoding="async"><figcaption>The swings at Royal Island</figcaption></figure>
-          <figure class="dive__shot" style="--x:25;--y:14;--z:13;--w:33;--ry:-16"><img src="img/boat-32.jpg" width="993" height="674" alt="The 32-foot Grady-White fishing boat anchored in clear water" loading="lazy" decoding="async"><figcaption>The 32-ft Grady-White</figcaption></figure>
+          <figure class="dive__shot dive__shot--tall" style="--x:23;--y:8;--z:11;--w:21;--ry:-16"><img src="img/day-sharks-snorkel.jpg" width="1000" height="1250" alt="A snorkeler swimming above a group of nurse sharks in clear turquoise water" loading="lazy" decoding="async"><figcaption>Swimming with nurse sharks</figcaption></figure>
+          <figure class="dive__shot" style="--x:-25;--y:-12;--z:12;--w:33;--ry:16"><img src="img/day-iguana-feed.jpg" width="1400" height="933" alt="A guest feeding an iguana on a white sand beach" loading="lazy" decoding="async"><figcaption>Feeding the iguanas</figcaption></figure>
+          <figure class="dive__shot" style="--x:25;--y:10;--z:13;--w:33;--ry:-16"><img src="img/day-pigs-beach.jpg" width="1400" height="933" alt="A guest holding out food to three pigs at the water’s edge" loading="lazy" decoding="async"><figcaption>Pigs on the beach</figcaption></figure>
+          <figure class="dive__shot" style="--x:-25;--y:-16;--z:14;--w:33;--ry:16"><img src="img/day-iguanas.jpg" width="1400" height="933" alt="A guest watching three iguanas walk across the sand" loading="lazy" decoding="async"><figcaption>Iguanas on the sand</figcaption></figure>
+          <figure class="dive__shot" style="--x:25;--y:16;--z:15;--w:33;--ry:-16"><img src="img/day-group-iguana.jpg" width="1400" height="933" alt="A group of friends posing on the beach beside their boat, with an iguana in front of them" loading="lazy" decoding="async"><figcaption>A day in the Exumas</figcaption></figure>
+          <figure class="dive__shot dive__shot--tall" style="--x:-23;--y:-8;--z:16;--w:21;--ry:16"><img src="img/day-turtles-up-close.jpg" width="1000" height="1250" alt="A boy in the water holding a small sea turtle, with larger turtles swimming around him" loading="lazy" decoding="async"><figcaption>Up close with the sea turtles</figcaption></figure>
+          <figure class="dive__shot dive__shot--tall" style="--x:23;--y:6;--z:17;--w:21;--ry:-16"><img src="img/day-pink-sand-1.jpg" width="1000" height="1250" alt="A guest in a red swimsuit kneeling on a pink sand beach" loading="lazy" decoding="async"><figcaption>The pink sand beach</figcaption></figure>
+          <figure class="dive__shot" style="--x:-25;--y:-10;--z:18;--w:33;--ry:16"><img src="img/eleuthera-aerial.jpg" width="1400" height="933" alt="Aerial view of a small boat over turquoise shallows and white sand" loading="lazy" decoding="async"><figcaption>Bahamas shallows from above</figcaption></figure>
+          <figure class="dive__shot dive__shot--tall" style="--x:23;--y:10;--z:19;--w:21;--ry:-16"><img src="img/day-pink-sand-2.jpg" width="1000" height="1250" alt="Two friends posing on a pink sand beach" loading="lazy" decoding="async"><figcaption>Friends on the pink sand</figcaption></figure>
+          <figure class="dive__shot dive__shot--tall" style="--x:-23;--y:-10;--z:20;--w:21;--ry:16"><img src="img/day-swings.jpg" width="1000" height="1250" alt="Guests wading across shallow water toward two swings on a sandbar" loading="lazy" decoding="async"><figcaption>Wading out to the swings</figcaption></figure>
+          <figure class="dive__shot dive__shot--tall" style="--x:23;--y:6;--z:21;--w:21;--ry:-16"><img src="img/day-stingray.jpg" width="1000" height="1250" alt="A stingray gliding over the sand in clear shallow water" loading="lazy" decoding="async"><figcaption>A stingray in the shallows</figcaption></figure>
+          <figure class="dive__shot" style="--x:-25;--y:-12;--z:22;--w:33;--ry:16"><img src="img/royal-swings.jpg" width="1400" height="933" alt="Wooden swings at the edge of a turquoise sandbar" loading="lazy" decoding="async"><figcaption>The swings at Royal Island</figcaption></figure>
+          <figure class="dive__shot dive__shot--tall" style="--x:23;--y:8;--z:23;--w:21;--ry:-16"><img src="img/day-pink-sand-3.jpg" width="1000" height="1250" alt="A guest in a red swimsuit stretching her arms up on a pink sand beach" loading="lazy" decoding="async"><figcaption>Pink sand and turquoise water</figcaption></figure>
+          <figure class="dive__shot" style="--x:-25;--y:-14;--z:24;--w:33;--ry:16"><img src="img/boat-32.jpg" width="993" height="674" alt="The 32-foot Grady-White fishing boat anchored in clear water" loading="lazy" decoding="async"><figcaption>The 32-ft Grady-White</figcaption></figure>
         </div>
         <div class="dive__end" data-dive-end>
           <p class="dive__see">See you on board.</p>
@@ -521,7 +532,7 @@
       </div>
     </div>
     <p class="footer__word" aria-hidden="true" data-footer-word><span>D</span><span>E</span><span>L</span><span>F</span><span>I</span><span>N</span></p>
-    <p class="footer__legal">© 2026 Delfin Charters, Nassau, Bahamas. <a href="https://delfincharters.com/refund_returns/">Terms</a> <a href="https://delfincharters.com/privacy-policy/">Privacy</a> Chart: coastlines © OpenStreetMap contributors, depths NOAA ETOPO1.</p>
+    <p class="footer__legal">© 2026 Delfin Charters, Nassau, Bahamas. <a href="https://delfincharters.com/privacy-policy/">Terms &amp; Conditions</a> <a href="https://delfincharters.com/refund_returns/">Cancellation policy</a> <a href="https://rezbs.com/" target="_blank" rel="noopener">Powered by RezBS</a> Chart: coastlines © OpenStreetMap contributors, depths NOAA ETOPO1.</p>
   </footer>
 
   <script src="js/main.js" defer></script>

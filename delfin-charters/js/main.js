@@ -356,7 +356,7 @@ const diveWorld = $('[data-dive-world]');
 const diveIntro = $('[data-dive-intro]');
 const diveEnd = $('[data-dive-end]');
 if (dive && !reduce) dive.classList.add('is-3d');
-const SPACING = 620;
+const SPACING = 520; // depth between gallery photos; matches calc(var(--z) * -520px) in styles.css
 const FLATS = [63, 208, 200];
 const ABYSS = [6, 32, 51];
 
@@ -454,7 +454,8 @@ function frame() {
       const show = smooth(0.07, 0.13, d);
       shots.forEach((s, i) => {
         const z = -i * SPACING + T;
-        const o = show * smooth(-3600, -2300, z) * (1 - smooth(240, 520, z));
+        // on a phone the photos are wider, so fewer far ones fade in at once
+        const o = show * (phone.matches ? smooth(-2700, -1700, z) : smooth(-3600, -2300, z)) * (1 - smooth(240, 520, z));
         s.style.opacity = o.toFixed(3);
         s.style.visibility = o < 0.01 ? 'hidden' : 'visible';
       });
@@ -556,6 +557,29 @@ if (routeSection) {
 /* ------------------------------------------------------------------ boot */
 function layout() { fitAll(); depthGiant(); placeInk(false); measure(); wake(); }
 layout();
+
+/* ------------------------------------------------------------------ direct links to one trip or charter (#trip-pigs, #charter-exuma, ...) */
+// The old pages of the client's WordPress site redirect here, each to its own trip or charter.
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const trip = panels.findIndex((p) => p.id === id);
+  const charter = charters.find((d) => d.id === id);
+  if (trip < 0 && !charter) return;
+  if (trip >= 0) showTrip(trip);
+  if (charter) charter.open = true;
+  // land just under the fixed menu, and again once fonts and images have settled the layout
+  const target = trip >= 0 ? tablist : charter;
+  const go = () => {
+    const bar = $('.nav__bar');
+    const offset = (bar ? bar.getBoundingClientRect().bottom : 0) + 16;
+    window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - offset, behavior: 'instant' });
+  };
+  requestAnimationFrame(go);
+  if (document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(go), { once: true });
+}
+openFromHash();
+addEventListener('hashchange', openFromHash);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureCap(); layout(); });
 addEventListener('load', layout);
 let resizeTimer;
